@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Twitch Message Generator</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+	body {
+    font-family: "Inter", Arial, sans-serif;
+}
+	.message-style {
+		font-size: 13px;
+		color: #efeff1;
+		background-color: #18181b;
+
+	}
+.color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid #2e2e33;
+    padding: 0;
+    cursor: pointer;
+}
+.color-swatch.active {
+    border-color: #efeff1;
+    box-shadow: 0 0 0 2px #000;
+}
+.btn-check:checked + .btn-outline-secondary {
+    background-color: #9146ff;
+    border-color: #9146ff;
+    color: #fff;
+}
+</style>
+</head>
+
+<body class="bg-dark text-white">
+
+	<div class="container py-4">
+		<div class="d-flex justify-content-end mb-1"><div class="btn-group btn-group-sm" role="group"><button type="button" class="btn btn-outline-secondary" data-lang="es">ES</button><button type="button" class="btn btn-outline-secondary" data-lang="en">EN</button></div></div>
+		<h1 class="py-2 text-center fw-bold" data-i18n="title">Generador de Mensajes de <span style="color: purple;">Twitch</span> </h1>
+		<p class="text-center text-secondary mb-3" data-i18n="by">por CactusSCP</p>
+		
+	
+	<div class="row g-4 align-items-start p-3">
+
+		<div class="col-lg-7">
+		<form id="message-form" class="cont">
+			<div class="mb-2">
+				<label for="user" class="form-label fw-bold" data-i18n="userLabel">Usuario: </label>
+				<input class="form-control" type="text" name="Usuario" id="user" placeholder="CactusSCP" maxlength="25" required>
+			</div>
+
+			<div class="mb-2">
+				<label for="message" class="form-label fw-bold" data-i18n="messageLabel">Mensaje: </label>
+				<input class="form-control" type="text" name="Mensaje" id="message" placeholder="I like the stream!" maxlength="500" required>			
+			</div>
+
+			<div class="mb-3">
+			    <label class="form-label fw-bold d-block" data-i18n="colorLabel">Color del Usuario:</label>
+			    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+			        <button type="button" class="color-swatch" data-color="#FF0000" style="background:#FF0000" title="Red"></button>
+			        <button type="button" class="color-swatch" data-color="#0000FF" style="background:#0000FF" title="Blue"></button>
+			        <button type="button" class="color-swatch" data-color="#008000" style="background:#008000" title="Green"></button>
+			        <button type="button" class="color-swatch" data-color="#B22222" style="background:#B22222" title="Firebrick"></button>
+			        <button type="button" class="color-swatch" data-color="#FF7F50" style="background:#FF7F50" title="Coral"></button>
+			        <button type="button" class="color-swatch" data-color="#9ACD32" style="background:#9ACD32" title="YellowGreen"></button>
+			        <button type="button" class="color-swatch" data-color="#FF4500" style="background:#FF4500" title="OrangeRed"></button>
+			        <button type="button" class="color-swatch" data-color="#2E8B57" style="background:#2E8B57" title="SeaGreen"></button>
+			        <button type="button" class="color-swatch" data-color="#DAA520" style="background:#DAA520" title="GoldenRod"></button>
+			        <button type="button" class="color-swatch" data-color="#D2691E" style="background:#D2691E" title="Chocolate"></button>
+			        <button type="button" class="color-swatch" data-color="#5F9EA0" style="background:#5F9EA0" title="CadetBlue"></button>
+			        <button type="button" class="color-swatch" data-color="#1E90FF" style="background:#1E90FF" title="DodgerBlue"></button>
+			        <button type="button" class="color-swatch" data-color="#FF69B4" style="background:#FF69B4" title="HotPink"></button>
+			        <button type="button" class="color-swatch" data-color="#8A2BE2" style="background:#8A2BE2" title="BlueViolet"></button>
+			        <button type="button" class="color-swatch" data-color="#00FF7F" style="background:#00FF7F" title="SpringGreen"></button>
+
+			        <div class="d-flex align-items-center gap-2 ms-1">
+			            <input type="color" id="color" name="color" class="form-control form-control-color" value="#8A2BE2" title="Más colores" data-i18n-title="moreColors">
+			            <label for="color" class="mb-0 small text-info" style="cursor:pointer;" data-i18n="moreColors">Más colores</label>
+			        </div>
+			    </div>
+			</div>
+
+
+			<div class="mb-3">
+			    <label class="form-label fw-bold d-block" data-i18n="badgesLabel">Insignias:</label>
+			    <div class="d-flex flex-wrap gap-2">
+			        <input class="btn-check" type="checkbox" name="badge" value="broadcaster" id="b-broadcaster" autocomplete="off">
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-broadcaster">
+			            <img src="badges/broadcaster.png" width="18" alt=""> Broadcaster
+			        </label>
+
+			        <input class="btn-check" type="checkbox" name="badge" value="mod" id="b-mod" autocomplete="off">
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-mod">
+			            <img src="badges/mod.png" width="18" alt="Mod"> Mod
+			        </label>
+
+			        <input class="btn-check" type="checkbox" name="badge" value="vip" id="b-vip" autocomplete="off">
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-vip">
+			            <img src="badges/vip.png" width="18" alt="Vip"> VIP
+			        </label>
+
+			        <input class="btn-check" type="checkbox" name="badge" value="sub" id="b-sub" autocomplete="off" checked>
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-sub">
+			            <img src="badges/sub.png" width="18" alt="sub"> Sub
+			        </label>
+
+			        <input class="btn-check" type="checkbox" name="badge" value="founder" id="b-founder" autocomplete="off">
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-founder">
+			            <img src="badges/founder.png" width="18" alt="founder"> Founder
+			        </label>
+
+			        <input class="btn-check" type="checkbox" name="badge" value="prime" id="b-prime" autocomplete="off">
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-prime">
+			            <img src="badges/prime.png" width="18" alt="Prime"> Prime
+			        </label>
+
+			        <input class="btn-check" type="checkbox" name="badge" value="verified" id="b-verified" autocomplete="off">
+			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-verified">
+			            <img src="badges/verified.png" width="18" alt="Verificado"> <span data-i18n="verified">Verificado</span>
+			        </label>
+			    </div>
+
+			    <div class="mt-3">
+		   			<label for="custom-badge" class="form-label fw-bold" data-i18n="customBadgeLabel">Insignia personalizada (opcional):</label>
+		    		<input class="form-control" type="file" id="custom-badge" accept="image/*">
+			    </div>
+			</div>
+
+			<div class="form-check form-switch mb-3">
+	    		<input class="form-check-input" type="checkbox" id="transparent-bg">
+	    		<label class="form-check-label fw-bold" for="transparent-bg" data-i18n="transparentBg">Sin fondo (PNG transparente)</label>
+			</div>
+
+			<button type="button" id="download-btn" class="btn btn-success" data-i18n="downloadBtn">Descargar PNG</button>
+			<button class="btn btn-danger" type="reset" data-i18n="resetBtn">Reiniciar</button>
+		</form>
+		</div>
+
+		<div class="col-lg-5">
+			<div class="p-4 rounded border border-secondary text-center">
+				<p class="fw-bold mb-2" data-i18n="preview">Vista previa</p>
+				<div id="chat" class="border border-secondary rounded p-3 mt-3 message-style"></div>
+			</div>
+		</div>
+	</div>
+</div>	
+
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

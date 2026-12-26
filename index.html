@@ -3,7 +3,107 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Twitch Message Generator</title>
+	<title>Generador de Mensajes de Twitch Gratis (PNG Transparente) | Twitch Message Generator</title>
+	<meta name="description" content="Crea y descarga mensajes de Twitch realistas gratis en PNG transparente (3x) sin marca de agua. Elige colores hexadecimales e insignias oficiales o personalizadas. Ideal para miniaturas, memes, OBS, CapCut y TikTok.">
+	<meta name="keywords" content="generador de mensajes de twitch, mensajes de twitch png transparente, twitch message generator, fake twitch chat generator, crear chat de twitch falso, insignias de twitch png">
+	<meta name="robots" content="index, follow">
+	<meta name="author" content="CactusSCP">
+	<meta name="theme-color" content="#9146ff">
+	<link rel="canonical" href="https://cactusscp.github.io/simple-twitch-message-generator/">
+	<link rel="alternate" hreflang="es" href="https://cactusscp.github.io/simple-twitch-message-generator/?lang=es">
+	<link rel="alternate" hreflang="en" href="https://cactusscp.github.io/simple-twitch-message-generator/?lang=en">
+	<link rel="alternate" hreflang="x-default" href="https://cactusscp.github.io/simple-twitch-message-generator/">
+
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://cactusscp.github.io/simple-twitch-message-generator/">
+	<meta property="og:title" content="Generador de Mensajes de Twitch Gratis (PNG Transparente) | Twitch Message Generator">
+	<meta property="og:description" content="Genera mensajes de Twitch falsos o personalizados en alta calidad (3x), con fondo transparente, sin marca de agua e insignias oficiales. Gratis y directo en tu navegador.">
+	<meta property="og:image" content="https://cactusscp.github.io/simple-twitch-message-generator/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Simple Twitch Message Generator - PNG transparente e insignias oficiales">
+	<meta property="og:site_name" content="Simple Twitch Message Generator">
+	<meta property="og:locale" content="es_ES">
+	<meta property="og:locale:alternate" content="en_US">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://cactusscp.github.io/simple-twitch-message-generator/">
+	<meta name="twitter:title" content="Generador de Mensajes de Twitch Gratis (PNG Transparente) | Twitch Message Generator">
+	<meta name="twitter:description" content="Crea mensajes realistas de Twitch en PNG transparente (3x) sin marcas de agua, con colores hexadecimales e insignias oficiales o personalizadas.">
+	<meta name="twitter:image" content="https://cactusscp.github.io/simple-twitch-message-generator/og-image.png">
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebApplication",
+				"name": "Simple Twitch Message Generator",
+				"alternateName": "Generador de Mensajes de Twitch",
+				"url": "https://cactusscp.github.io/simple-twitch-message-generator/",
+				"description": "Herramienta web gratuita para crear y descargar mensajes de Twitch realistas en PNG transparente de alta calidad (3x) sin marcas de agua, con selector de color hexadecimal e insignias oficiales o personalizadas.",
+				"applicationCategory": "DesignApplication",
+				"operatingSystem": "All",
+				"browserRequirements": "Requires JavaScript and HTML5 Canvas",
+				"inLanguage": ["es", "en"],
+				"author": {
+					"@type": "Person",
+					"name": "CactusSCP"
+				},
+				"offers": {
+					"@type": "Offer",
+					"price": "0",
+					"priceCurrency": "USD"
+				},
+				"featureList": [
+					"Descarga en PNG transparente de alta resolución (3x) sin marcas de agua",
+					"Selector de color hexadecimal y 15 colores oficiales de Twitch",
+					"Insignias oficiales de Broadcaster, Mod, VIP, Sub, Founder, Prime y Verificado",
+					"Carga de insignias personalizadas",
+					"Interfaz bilingüe en español e inglés"
+				]
+			},
+			{
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "¿Este generador de mensajes de Twitch es realmente gratis y sin marca de agua?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Sí, es completamente gratuito, no requiere registro y todos los archivos PNG descargados salen limpios, sin ningún tipo de marca de agua."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "¿Puedo descargar los mensajes con fondo transparente?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Sí. Solo activa la opción «Sin fondo (PNG transparente)» antes de descargar y obtendrás una imagen lista para superponer en CapCut, Premiere Pro, Photoshop u OBS."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "¿Qué insignias de Twitch incluye la herramienta?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Incluye las insignias oficiales de Broadcaster, Moderador (Mod), VIP, Suscriptor (Sub), Founder, Prime Gaming y Verificado, además de un campo para subir tu propia insignia personalizada."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "¿Mis datos o imágenes se envían a algún servidor?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "No. Todo se procesa localmente en tu navegador mediante HTML5 Canvas, por lo que tus mensajes y archivos nunca salen de tu dispositivo."
+						}
+					}
+				]
+			}
+		]
+	}
+	</script>
+
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +134,15 @@
     background-color: #9146ff;
     border-color: #9146ff;
     color: #fff;
+}
+.site-footer {
+    max-width: 720px;
+    border-top: 1px solid #2e2e33;
+}
+.site-footer p {
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 1.5;
 }
 </style>
 </head>
@@ -92,37 +201,37 @@
 			    <div class="d-flex flex-wrap gap-2">
 			        <input class="btn-check" type="checkbox" name="badge" value="broadcaster" id="b-broadcaster" autocomplete="off">
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-broadcaster">
-			            <img src="badges/broadcaster.png" width="18" alt=""> Broadcaster
+			            <img src="badges/broadcaster.png" width="18" height="18" alt="Insignia de Broadcaster de Twitch" data-i18n-alt="altBroadcaster"> Broadcaster
 			        </label>
 
 			        <input class="btn-check" type="checkbox" name="badge" value="mod" id="b-mod" autocomplete="off">
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-mod">
-			            <img src="badges/mod.png" width="18" alt="Mod"> Mod
+			            <img src="badges/mod.png" width="18" height="18" alt="Insignia de Moderador (Mod) de Twitch" data-i18n-alt="altMod"> Mod
 			        </label>
 
 			        <input class="btn-check" type="checkbox" name="badge" value="vip" id="b-vip" autocomplete="off">
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-vip">
-			            <img src="badges/vip.png" width="18" alt="Vip"> VIP
+			            <img src="badges/vip.png" width="18" height="18" alt="Insignia de VIP de Twitch" data-i18n-alt="altVip"> VIP
 			        </label>
 
 			        <input class="btn-check" type="checkbox" name="badge" value="sub" id="b-sub" autocomplete="off" checked>
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-sub">
-			            <img src="badges/sub.png" width="18" alt="sub"> Sub
+			            <img src="badges/sub.png" width="18" height="18" alt="Insignia de Suscriptor (Sub) de Twitch" data-i18n-alt="altSub"> Sub
 			        </label>
 
 			        <input class="btn-check" type="checkbox" name="badge" value="founder" id="b-founder" autocomplete="off">
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-founder">
-			            <img src="badges/founder.png" width="18" alt="founder"> Founder
+			            <img src="badges/founder.png" width="18" height="18" alt="Insignia de Founder de Twitch" data-i18n-alt="altFounder"> Founder
 			        </label>
 
 			        <input class="btn-check" type="checkbox" name="badge" value="prime" id="b-prime" autocomplete="off">
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-prime">
-			            <img src="badges/prime.png" width="18" alt="Prime"> Prime
+			            <img src="badges/prime.png" width="18" height="18" alt="Insignia de Prime Gaming de Twitch" data-i18n-alt="altPrime"> Prime
 			        </label>
 
 			        <input class="btn-check" type="checkbox" name="badge" value="verified" id="b-verified" autocomplete="off">
 			        <label class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center gap-1" for="b-verified">
-			            <img src="badges/verified.png" width="18" alt="Verificado"> <span data-i18n="verified">Verificado</span>
+			            <img src="badges/verified.png" width="18" height="18" alt="Insignia de Verificado de Twitch" data-i18n-alt="altVerified"> <span data-i18n="verified">Verificado</span>
 			        </label>
 			    </div>
 
@@ -149,6 +258,10 @@
 			</div>
 		</div>
 	</div>
+
+	<footer class="site-footer mx-auto mt-5 pt-3 text-center">
+		<p class="mb-0" data-i18n="footerSeo">Generador gratuito de mensajes y chat falso de Twitch con exportación en PNG transparente de alta calidad, colores hexadecimales e insignias oficiales o personalizadas.</p>
+	</footer>
 </div>	
 
 

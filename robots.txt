@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cactusscp.github.io/simple-twitch-message-generator/sitemap.xml

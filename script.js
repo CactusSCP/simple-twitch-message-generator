@@ -21,7 +21,6 @@ function syncActiveSwatch() {
     });
 }
 
-// Insignias oficiales descargadas en la carpeta badges/ (72x72px)
 const BADGE_FILES = {
     broadcaster: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAALxSURBVHgB7dxha1JRHMfx37mla9kDhRH6YGCvYHsQhLcn2Ruo5mrvIka1x+njVdjLMIryFdSD5giCfAcTNtCg2CXaHF6up3McF3RZ/3v13ju9+39AuKID9+V4jnqPCpzRzi7dEULcFxD31NU8LoamELLp9O1KrmO1hm8Q7sFeOp1OLSaeS4hNXGAGZPV3167csCxLXx8E0nGuLiY/qsNVMK153O0VdSRDX9MjBxxn2Oq10yYQ7Ww6b4jkHthf+rJfNAyRKIONpRcrQ81CK2Bj6ZVcfM9dl2D/ZID9FwcicCACByJwIAIHInAgAgciXPZz54Rp4srDDSTN27i0vIwoOfv76DUaOHq1jb46jornV9Kpp8/UZQuz4OjlC3XZRhQ8PcVmKY4W5eMhR5ChnkpLX75iFh2WHsDebSBM5AiapZFz1uKjDUxKz6fpt+/J+5GTdLJgYlYl1GLh/29MpJ5sqYXG2/9FBop6tfLDz2PzG8bla5mfR5OGccU20LRhXLELFFQYV2wCBR3GNfeBwgrjmvtAGQ+vZabB7+YJHIjAgQgciMCBCByIwIEIHIjAgQgciMCBCByIwIEIHIjAgQhzH+jX5uPBefuwzH2gkzc1/Lx1M7RQsXmKuaH06eje7g6CErs5SJ+rt0prgYWK7SQdVKjYr2LThiIDOQfR7ebyy8+kPBKq8RmQ3r6BQQayG8FNeEGzJxgRg1DrJRyur52GIpAbqBIFE5l34Z57mpRetZyQ9yvSI0gVj2o/oB96n6ITwWZOT5N0lJsmvYjy8fj6vpjesKQ3UCYK57AN+EBvA97BSa0W+r7EYfyFOgK/mydwIAIHInAgAgcicCACByJwIIIO1AIbSwBNQ0LWwcbqSx1Iyg9gY0kYFSPX+fFJjaLXYCNUk2qu02kNJumFBbsMIZtgrm/drl3RB4NAmZZlJZN2kUeS/qRaVo+7vbsjP/I2rJ3N5tX0VDaEXFE3n/fvmkXzUYxEyxGyLqSs6yln+KY/EvYPddUrJREAAAAASUVORK5CYII=",
     mod: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPPSURBVHgB7Zw9b9NAGMf/54QFJOjCwkIGFhZaYGIAmvYDpBVCzOUDQOED0IQJMaCUHfEBUCkdO1QpnRhADSyoCImwUYkhvAgJkdj4cWQ4jJM7v+TuieqflMZJo9b+9Xn+dz5XFojyBLMQ5QUItwaICg4CnteGEG04/QYW0ZG/Jf5srWMKcFbgimUcaEQTX3sNLKEbvAreIzn9cgvCm0HBoKK+uVWS5Aze8SunkPMXIWZwtLwSbPrVU4Fb+oCC/3FF1UG/VEdBPMJd8FtMTKMgHiFqTpE9I6mUMUHcPHUDzTMPkCfi6WgFDiaEyuGTqJ++A9NMhKCpQ1NoXdwKnk0zEYJW/MqpHKnABuwFUe4s+w9bsBZkK3dk2AqymTsybAXZzB0ZloJs544MO0EcckeGlSAuuSPDShCX3JFhI4hT7siwEMQtd2SsC+KYOzLWBXHMHRmrgrjmjow1QZxzR8aKIO65I2NFEPfckTEuiEvudH91cevNbeXnBNZKHgxBubM7/8p6a3V+fER1Zy54VmGsgrjkzur7hzi7dV5LDmHsso/t3KGWary9i6YvKAlGBNnOnSQtFSV1i9FBzxxTX7W2Pd9J2lJRUgmidqErnK1LWyMl2cydcJRa9h+0nZbEgkhOWBGBgBGSbOUOVQtVTdK8iSORIFlOyDBJtnIna0tF0Z4HxcmRoTKu7syj/eW1lflO2lFKhZYglZwQ2snFF1fw+Nwjo62VZZRSoSWI2ofaiOPJJbVU3a+cLEE8Cq0Morah9hnXTqQhr1FKRaJzMS6VNM6WipJoFONQSXmPUioSz4NsSTLVUlFSL3eYbDeTLRUl9bmYqUoy3VJRMq0HjVOSrZaKksuKYt7tZrOlouSyolg7UctNju2WipJ5wUz3NETFuM6lspJJUF5yOLVUlNQtlpccYunldZZyiNQrinkuo65fWNNavrVBphXFvFCtTNok84riKCh0aUTSmcdwlaQtKI0cWqdJMpnkKElLUFo5IZMsSSkoq5yQpJIW/MknB5SCBPQZJidEV5Lq55hEKYh2tKGxs7oHpZLESQ6hlUEqSUkPapgkbnII7VFsmKS0BxWVxFEOUcI1p6774e3Pz4NMmj1+OXid9aA+/dzH5v4m9r7v4d67++BIqvWgcFTj+BfPG6P/gjeJUAZ1UBCP57Ud/8sGCuIRggQ5z1AQj9NvOLja24YnVlHwL55o0v3MBvOgUq8O4bVRMMDzdn0nDdocCFpEF8KtFpUEL6ickjsXOEHcuSjdsiu4K5U3HdzLyw6Gpx5ex8/iDf+3bgSRI/Eb0eYiZ5kM9WMAAAAASUVORK5CYII=",
@@ -61,7 +60,6 @@ function getMessageData() {
     };
 }
 
-// Actualiza la vista previa de UN solo mensaje en #chat
 function renderPreview() {
     const data = getMessageData();
 
@@ -78,7 +76,6 @@ function renderPreview() {
     chat.style.fontSize = "14px";
 
     if (data.transparent) {
-        // Patrón cuadriculado sutil solo en la vista previa para notar la transparencia
         chat.style.backgroundColor = "transparent";
         chat.style.backgroundImage =
             "linear-gradient(45deg, #2a2a2e 25%, transparent 25%), " +
@@ -131,7 +128,6 @@ function renderPreview() {
     chat.appendChild(line);
 }
 
-// Carga una imagen para dibujarla en el canvas
 function loadImage(src) {
     return new Promise(function (resolve, reject) {
         const img = new Image();
@@ -143,10 +139,9 @@ function loadImage(src) {
     });
 }
 
-// Genera y descarga el PNG en alta calidad (3x)
 async function downloadAsPng() {
     if (!userInput.value.trim() || !messageInput.value.trim()) {
-    alert("Escribe un usuario y un mensaje antes de descargar.");
+    alert(translations[currentLang].emptyAlert);
     return;
 }
     if (document.fonts && document.fonts.ready) {
@@ -154,7 +149,7 @@ async function downloadAsPng() {
     }
 
     const data = getMessageData();
-    const scale = 3; // Alta resolución para videos/miniaturas
+    const scale = 3;
     const fontSize = 18;
     const lineHeight = 26;
     const padX = 16;
@@ -169,7 +164,6 @@ async function downloadAsPng() {
     const fontRegular = `400 ${fontSize}px "Inter", Arial, sans-serif`;
     const fontBold = `700 ${fontSize}px "Inter", Arial, sans-serif`;
 
-    // Calculamos ancho de insignias + nombre + ": "
     const badgesWidth = data.badges.length > 0
         ? data.badges.length * (badgeSize + badgeGap) + 2
         : 0;
@@ -182,7 +176,6 @@ async function downloadAsPng() {
 
     const prefixWidth = badgesWidth + userWidth + colonWidth;
 
-    // Dividimos el mensaje en líneas si es muy largo
     const words = data.text.split(" ");
     const lines = [];
     let currentLine = "";
@@ -204,7 +197,6 @@ async function downloadAsPng() {
         lines.push(currentLine);
     }
 
-    // Calculamos el tamaño exacto final de la imagen
     let widestLine = 0;
     lines.forEach(function (line, index) {
         const w = ctx.measureText(line).width + (index === 0 ? prefixWidth : 0);
@@ -218,13 +210,11 @@ async function downloadAsPng() {
     canvas.height = logicalHeight * scale;
     ctx.scale(scale, scale);
 
-    // Fondo (oscuro Twitch o transparente)
     if (!data.transparent) {
         ctx.fillStyle = "#18181b";
         ctx.fillRect(0, 0, logicalWidth, logicalHeight);
     }
 
-    // Dibujamos insignias
     let x = padX;
     const firstBaselineY = padY + lineHeight / 2 + fontSize * 0.35;
     const badgeY = padY + (lineHeight - badgeSize) / 2;
@@ -243,26 +233,22 @@ async function downloadAsPng() {
 
     if (loadedBadges.length > 0) x += 2;
 
-    // Nombre de usuario (en color y negrita)
     ctx.font = fontBold;
     ctx.fillStyle = data.color;
     ctx.fillText(data.username, x, firstBaselineY);
     x += userWidth;
 
-    // Dos puntos (": ") en blanco, como en Twitch
     ctx.font = fontRegular;
     ctx.fillStyle = "#efeff1";
     ctx.fillText(": ", x, firstBaselineY);
     x += colonWidth;
 
-    // Texto del mensaje
     lines.forEach(function (line, index) {
         const drawX = index === 0 ? x : padX;
         const drawY = firstBaselineY + index * lineHeight;
         ctx.fillText(line, drawX, drawY);
     });
 
-    // Descargar el archivo PNG
     const safeName = data.username.replace(/[^a-zA-Z0-9_-]/g, "") || "twitch";
     const link = document.createElement("a");
     link.download = `${safeName}-mensaje.png`;
@@ -273,7 +259,6 @@ async function downloadAsPng() {
     alert(translations[currentLang].downloaded);
 }
 
-// Eventos
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     renderPreview();
@@ -281,7 +266,6 @@ form.addEventListener("submit", function (event) {
 
 form.addEventListener("reset", function () {
     customBadgeDataUrl = null;
-    // Esperamos un instante para que el navegador termine de limpiar los campos
     setTimeout(function () {
         syncActiveSwatch();
         renderPreview();
@@ -334,9 +318,9 @@ if (downloadBtn) {
 
 const translations = {
     es: {
-        pageTitle: "Generador de Mensajes de Twitch",
+        pageTitle: "Generador de Mensajes de Twitch Gratis (PNG Transparente) | Twitch Message Generator",
+        metaDescription: "Crea y descarga mensajes de Twitch realistas gratis en PNG transparente (3x) sin marca de agua. Elige colores hexadecimales e insignias oficiales o personalizadas. Ideal para miniaturas, memes, OBS, CapCut y TikTok.",
         title: 'Generador de Mensajes de <span style="color: #9146ff;">Twitch</span>',
-        by: "por CactusSCP",
         by: "Por CactusSCP",
         userLabel: "Usuario: ",
         messageLabel: "Mensaje: ",
@@ -349,12 +333,21 @@ const translations = {
         downloadBtn: "Descargar PNG",
         resetBtn: "Reiniciar",
         preview: "Vista previa",
-        downloaded: "Imagen descargada!"
+        downloaded: "¡Imagen descargada!",
+        emptyAlert: "Escribe un usuario y un mensaje antes de descargar.",
+        altBroadcaster: "Insignia de Broadcaster de Twitch",
+        altMod: "Insignia de Moderador (Mod) de Twitch",
+        altVip: "Insignia de VIP de Twitch",
+        altSub: "Insignia de Suscriptor (Sub) de Twitch",
+        altFounder: "Insignia de Founder de Twitch",
+        altPrime: "Insignia de Prime Gaming de Twitch",
+        altVerified: "Insignia de Verificado de Twitch",
+        footerSeo: "Generador gratuito de mensajes y chat falso de Twitch con exportación en PNG transparente de alta calidad, colores hexadecimales e insignias oficiales o personalizadas."
     },
     en: {
-        pageTitle: "Twitch Message Generator",
+        pageTitle: "Free Twitch Message Generator (Transparent PNG) | Fake Twitch Chat Maker",
+        metaDescription: "Create and download realistic Twitch chat messages for free as high-resolution transparent PNG (3x) with no watermark. Pick hex colors and official or custom badges for thumbnails, memes, OBS, CapCut, and TikTok.",
         title: '<span style="color: #9146ff;">Twitch</span> Message Generator',
-        by: "by CactusSCP",
         by: "By CactusSCP",
         userLabel: "Username: ",
         messageLabel: "Message: ",
@@ -367,18 +360,42 @@ const translations = {
         downloadBtn: "Download PNG",
         resetBtn: "Reset",
         preview: "Preview",
-        downloaded: "Image downloaded!"
+        downloaded: "Image downloaded!",
+        emptyAlert: "Please enter a username and a message before downloading.",
+        altBroadcaster: "Twitch Broadcaster badge",
+        altMod: "Twitch Moderator (Mod) badge",
+        altVip: "Twitch VIP badge",
+        altSub: "Twitch Subscriber (Sub) badge",
+        altFounder: "Twitch Founder badge",
+        altPrime: "Twitch Prime Gaming badge",
+        altVerified: "Twitch Verified badge",
+        footerSeo: "Free Twitch message and fake chat generator with high-resolution transparent PNG export, hex colors, and official or custom badges."
     }
 };
 
 const langButtons = document.querySelectorAll("[data-lang]");
-let currentLang = localStorage.getItem("lang") || (navigator.language.startsWith("es") ? "es" : "en");
+const urlParams = new URLSearchParams(window.location.search);
+const paramLang = urlParams.get("lang");
+let currentLang = (paramLang && translations[paramLang])
+    ? paramLang
+    : (localStorage.getItem("lang") || (navigator.language.startsWith("es") ? "es" : "en"));
 
-function setLanguage(lang) {
+function updateMetaTag(selector, value) {
+    const tag = document.querySelector(selector);
+    if (tag && value) tag.setAttribute("content", value);
+}
+
+function setLanguage(lang, updateUrl) {
     currentLang = translations[lang] ? lang : "es";
     const dict = translations[currentLang];
     document.documentElement.lang = currentLang;
     document.title = dict.pageTitle;
+
+    updateMetaTag('meta[name="description"]', dict.metaDescription);
+    updateMetaTag('meta[property="og:title"]', dict.pageTitle);
+    updateMetaTag('meta[property="og:description"]', dict.metaDescription);
+    updateMetaTag('meta[name="twitter:title"]', dict.pageTitle);
+    updateMetaTag('meta[name="twitter:description"]', dict.metaDescription);
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
         const key = el.dataset.i18n;
@@ -390,24 +407,30 @@ function setLanguage(lang) {
         if (dict[key]) el.title = dict[key];
     });
 
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        const key = el.dataset.i18nAlt;
+        if (dict[key]) el.alt = dict[key];
+    });
+
     langButtons.forEach(function (btn) {
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
     });
 
     localStorage.setItem("lang", currentLang);
+
+    if (updateUrl && window.history && window.history.replaceState) {
+        const newUrl = new URL(window.location.href);
+        newUrl.searchParams.set("lang", currentLang);
+        window.history.replaceState({}, "", newUrl.toString());
+    }
 }
 
 langButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-        setLanguage(btn.dataset.lang);
+        setLanguage(btn.dataset.lang, true);
     });
 });
 
-setLanguage(currentLang);
+setLanguage(currentLang, false);
 syncActiveSwatch();
 renderPreview();
-
-
-// hola soy cactus, esta pagina fue hecha por mi lo juro, si ven comentarios
-// en el js e que lo unico que no entendi en la uni fue js y ps me tocó decirle a
-// gemini que me mande el js y ya, pero igual yo he cambiado cositas aqui y he añadido tambien
